@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxhk24d1qcyaq"]
+
+[ext_resource type="FontFile" uid="uid://dtby8uuunt82i" path="res://SwankyandMooMoo-Regular.ttf" id="1_5lbjv"]
+[ext_resource type="Script" uid="uid://c6d3q8qb2vomv" path="res://UI.gd" id="1_lc84y"]
+[ext_resource type="Script" uid="uid://b3c2fdyd38scr" path="res://Center.gd" id="3_con45"]
+
+[node name="MainPage" type="Node"]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lc84y")
+
+[node name="Background" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Top" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 101.0
+grow_horizontal = 2
+
+[node name="Placeholder" type="Label" parent="UI/Top"]
+layout_mode = 2
+
+[node name="Dialogue" type="Label" parent="UI/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_5lbjv")
+theme_override_font_sizes/font_size = 50
+text = "Top"
+horizontal_alignment = 1
+
+[node name="Center" type="VBoxContainer" parent="UI" node_paths=PackedStringArray("UI")]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -75.5
+offset_bottom = 75.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("3_con45")
+UI = NodePath("..")
+
+[node name="Dialogue" type="Label" parent="UI/Center"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_5lbjv")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="UI/Center"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Bottom" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Dialogue" type="Label" parent="UI/Bottom"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_5lbjv")
+theme_override_font_sizes/font_size = 50
+text = "Bottom"
+horizontal_alignment = 1
+
+[node name="Placeholder" type="Label" parent="UI/Bottom"]
+layout_mode = 2
