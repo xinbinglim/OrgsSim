@@ -1,14 +1,27 @@
 extends Control
 
+signal next_line_pressed
+signal button_pressed
+
 var tween: Tween
 var latest_char: int
+var player_name: String
 
 func _ready() -> void:
 	await show_text($Center/Dialogue, "What's your name?",10.0)
-	await get_tree().create_timer(1.0).timeout # Optional 1-second pause
-	show_text($Center/Dialogue, "Once upon a time,
-Xin Bing want to organize haven",10.0)
+	await get_tree().create_timer(1.0).timeout
+	$AnimationPlayer.play("ButtonShow")
+	await button_pressed
+	$AnimationPlayer.play("ButtonHide")
+	player_name = $Center/Input.text
+	show_text($Center/Dialogue, """Once upon a time,
+{name} want to organize haven""".format({"name": player_name}),10.0)
 
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		next_line_pressed.emit()
+	
 func show_text(label: Label ,next_line: String, chars_per_sec: float) -> void:
 	label.text = next_line
 	label.visible_characters = 0.0
@@ -37,3 +50,6 @@ func _on_type_step(current_char:int, label: Label) ->void:
 		if char_just_typed != " ":
 			$TypeSound.pitch_scale = randf_range(0.70,0.9)
 			$TypeSound.play(0.02)
+
+func _on_button_pressed() -> void:
+	button_pressed.emit()
