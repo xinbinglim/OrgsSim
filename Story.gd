@@ -9,13 +9,16 @@ var player_name: String
 
 func _ready() -> void:
 	await show_text($Center/Dialogue, "What's your name?",10.0)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.7).timeout
 	$AnimationPlayer.play("ButtonShow")
 	await button_pressed
 	$AnimationPlayer.play("ButtonHide")
+	await $AnimationPlayer.animation_finished
 	player_name = $Center/Input.text
-	show_text($Center/Dialogue, """Once upon a time,
+	await show_text($Center/Dialogue, """Once upon a time,
 {name} want to organize haven""".format({"name": player_name}),10.0)
+	await get_tree().create_timer(1.0).timeout
+	$AnimationPlayer.play("ChangeToGame")
 
 
 func _unhandled_input(event: InputEvent) -> void:
