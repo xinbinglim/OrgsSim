@@ -1,26 +1,40 @@
-[gd_scene load_steps=12 format=3 uid="uid://dxhk24d1qcyaq"]
+[gd_scene load_steps=14 format=3 uid="uid://dxhk24d1qcyaq"]
 
 [ext_resource type="FontFile" uid="uid://dtby8uuunt82i" path="res://SwankyandMooMoo-Regular.ttf" id="1_5lbjv"]
 [ext_resource type="Script" uid="uid://c6d3q8qb2vomv" path="res://Story.gd" id="1_lc84y"]
 [ext_resource type="Script" uid="uid://b3c2fdyd38scr" path="res://Center.gd" id="3_con45"]
 [ext_resource type="StyleBox" uid="uid://snlv824ojf1t" path="res://InputStyle.tres" id="4_gnibc"]
 [ext_resource type="AudioStream" uid="uid://bqiu8sor0pq4y" path="res://ClickKeyboardSound.mp3" id="4_t00d2"]
+[ext_resource type="StyleBox" uid="uid://yf6khpgtrsjo" path="res://ButtonStyle.tres" id="5_blum4"]
+[ext_resource type="StyleBox" uid="uid://i61psmyb4oj8" path="res://ClickerStyle.tres" id="7_jcquv"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t00d2"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 10.0
-expand_margin_top = 10.0
-expand_margin_right = 10.0
-expand_margin_bottom = 10.0
+[sub_resource type="Animation" id="Animation_wqwo8"]
+resource_name = "ButtonHide"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/Input:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Center/Button:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_t00d2"]
 resource_name = "ButtonShow"
@@ -48,6 +62,22 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_blum4"]
+resource_name = "ChangeToGame"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_gnibc"]
@@ -89,50 +119,6 @@ tracks/2/keys = {
 "values": [Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_wqwo8"]
-resource_name = "ButtonHide"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Center/Input:self_modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Center/Button:self_modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_blum4"]
-resource_name = "ChangeToGame"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wqwo8"]
 _data = {
 &"ButtonHide": SubResource("Animation_wqwo8"),
@@ -140,6 +126,22 @@ _data = {
 &"ChangeToGame": SubResource("Animation_blum4"),
 &"RESET": SubResource("Animation_gnibc")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvlxm"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
 
 [node name="MainPage" type="Node"]
 
@@ -209,7 +211,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_5lbjv")
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_t00d2")
+theme_override_styles/normal = ExtResource("5_blum4")
 text = "Submit"
 
 [node name="TypeSound" type="AudioStreamPlayer" parent="Story"]
@@ -221,7 +223,6 @@ libraries = {
 }
 
 [node name="Game" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -247,6 +248,27 @@ theme_override_font_sizes/font_size = 50
 text = "Top"
 horizontal_alignment = 1
 
+[node name="Button" type="Button" parent="Game"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.5
+offset_top = -15.5
+offset_right = 25.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_5lbjv")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_vvlxm")
+theme_override_styles/pressed = ExtResource("7_jcquv")
+theme_override_styles/hover = ExtResource("7_jcquv")
+text = "Email"
+
 [node name="Bottom" type="VBoxContainer" parent="Game"]
 layout_mode = 1
 anchors_preset = 12
@@ -268,5 +290,10 @@ horizontal_alignment = 1
 
 [node name="Placeholder" type="Label" parent="Game/Bottom"]
 layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Game"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="Story/Center/Button" to="Story" method="_on_button_pressed"]
