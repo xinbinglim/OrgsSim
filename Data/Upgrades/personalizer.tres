@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3 uid="uid://c81gwnifyswa2"]
+
+[ext_resource type="Script" uid="uid://bnairik1uxvr" path="res://Resources/UpgradeData.gd" id="1_na8t0"]
+
+[resource]
+script = ExtResource("1_na8t0")
+id = &"personalizer"
+display_name = "AI Personalizer"
+base_cost = 500.0
+base_income = 5.0
+metadata/_custom_type_script = "uid://bnairik1uxvr"

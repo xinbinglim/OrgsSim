@@ -15,8 +15,7 @@ func add(id: StringName, amount: float) -> void:
 	EventBus.currency_changed.emit(id, currencies[id])
 
 func spend(id, amount) -> bool:
-	if currencies[id] >= amount:
-		currencies[id] -= amount
-		return true
-	else:
+	if get_amount(id) < amount:
 		return false
+	add(id, -amount)
+	return false

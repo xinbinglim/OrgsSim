@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3 uid="uid://n3jkty7qd1lr"]
+
+[ext_resource type="Script" uid="uid://bnairik1uxvr" path="res://Resources/UpgradeData.gd" id="1_fiuea"]
+
+[resource]
+script = ExtResource("1_fiuea")
+id = &"mail_merge"
+display_name = "Mail Merge"
+base_cost = 50.0
+base_income = 0.5
+metadata/_custom_type_script = "uid://bnairik1uxvr"

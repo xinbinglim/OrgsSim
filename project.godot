@@ -22,6 +22,7 @@ GameState="*res://Core/GameState.gd"
 Format="*res://Core/Format.gd"
 Clock="*res://Core/Clock.gd"
 Stats="*res://Core/Stats.gd"
+Content="*res://Core/Content.gd"
 Systems="*res://Core/Systems.gd"
 
 [display]
