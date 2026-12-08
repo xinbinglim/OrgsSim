@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3 uid="uid://btpijh1aeecex"]
+
+[ext_resource type="Script" uid="uid://dyg8uqf3d60t3" path="res://UI/main.gd" id="1_6i3jr"]
+[ext_resource type="FontFile" uid="uid://dtby8uuunt82i" path="res://UI/Font-Regular.ttf" id="2_ukeqo"]
+[ext_resource type="PackedScene" uid="uid://cjtxoq5urjy27" path="res://UI/Tabs/Dashboard.tscn" id="3_ukeqo"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6i3jr")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="TopHUD" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="MoneyLabel" type="Label" parent="Layout/TopHUD"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ukeqo")
+theme_override_font_sizes/font_size = 50
+text = "$ 0"
+horizontal_alignment = 1
+
+[node name="DayLabel" type="Label" parent="Layout/TopHUD"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PauseButton" type="Button" parent="Layout/TopHUD"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pause"
+
+[node name="X1Button" type="Button" parent="Layout/TopHUD"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X1"
+
+[node name="X2Button" type="Button" parent="Layout/TopHUD"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X2"
+
+[node name="X4Button" type="Button" parent="Layout/TopHUD"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "x4"
+
+[node name="Tabs" type="TabContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+tab_alignment = 1
+current_tab = 0
+
+[node name="Dashboard" parent="Layout/Tabs" instance=ExtResource("3_ukeqo")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="OverlayLayer" type="CanvasLayer" parent="."]

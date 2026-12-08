@@ -1,0 +1,27 @@
+extends Node
+
+const TICK:= 0.1
+const SECONDS_PER_DAY:= 30.0
+const TOTAL_DAYS := 120
+
+var speed := 1
+var day := 1
+var _accumulator := 0.0
+var _day_time := 0.0
+
+func _process(delta: float) -> void:
+	_accumulator += delta * speed
+	while _accumulator >= TICK and day <= TOTAL_DAYS:
+		_accumulator -= TICK
+		_tick()
+
+func days_left() -> int:
+	return TOTAL_DAYS - day + 1
+
+func _tick() -> void:
+	EventBus.ticked.emit(TICK)
+	_day_time += TICK
+	if _day_time >= SECONDS_PER_DAY - 0.001:
+		_day_time = 0.0
+		day += 1
+		EventBus.day_changed.emit(day, days_left())

@@ -15,9 +15,26 @@ run/main_scene="uid://dxhk24d1qcyaq"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EventBus="*res://Core/EventBus.gd"
+GameState="*res://Core/GameState.gd"
+Format="*res://Core/Format.gd"
+Clock="*res://Core/Clock.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[gui]
+
+theme/custom="uid://d1mq4nfikp202"
+theme/custom_font="uid://dtby8uuunt82i"
 
 [rendering]
 

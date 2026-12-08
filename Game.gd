@@ -13,10 +13,6 @@ func _on_clicker_pressed() -> void:
 	get_parent().get_node("AnimationPlayer").play("Clicked")
 	Money = Money + 1
 	$Top/Money.text = "$ " + str(Money)
-	animate_scale(Vector2(1.0,1.0), $SIGN)
-	await tween.finished
-	await get_tree().create_timer(1.0).timeout
-	animate_scale(Vector2(0.0,0.0), $SIGN)
 
 
 func _on_clicker_mouse_entered() -> void:

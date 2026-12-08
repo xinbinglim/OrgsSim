@@ -1,0 +1,167 @@
+[gd_scene load_steps=7 format=3 uid="uid://d34mwra4loul0"]
+
+[ext_resource type="Script" uid="uid://rua53gdap5b" path="res://Game.gd" id="1_sb48q"]
+[ext_resource type="FontFile" uid="uid://dtby8uuunt82i" path="res://UI/Font-Regular.ttf" id="2_t88pq"]
+[ext_resource type="StyleBox" uid="uid://i61psmyb4oj8" path="res://ClickerStyle.tres" id="3_r0x5m"]
+[ext_resource type="StyleBox" uid="uid://dtsrgy5o48akh" path="res://Hover.tres" id="4_3mrqo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvlxm"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vvlxm"]
+
+[node name="Game" type="Control"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sb48q")
+
+[node name="Top" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 101.0
+grow_horizontal = 2
+
+[node name="Placeholder" type="Label" parent="Top"]
+layout_mode = 2
+
+[node name="Money" type="Label" parent="Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_t88pq")
+theme_override_font_sizes/font_size = 50
+text = "$ 0"
+horizontal_alignment = 1
+
+[node name="Clicker" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.5
+offset_top = -46.5
+offset_right = 219.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_t88pq")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_vvlxm")
+theme_override_styles/pressed = ExtResource("3_r0x5m")
+theme_override_styles/hover = ExtResource("3_r0x5m")
+theme_override_styles/focus = ExtResource("3_r0x5m")
+text = "Email To Sponsors"
+
+[node name="SIGN" type="Label" parent="."]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 206.0
+offset_right = 811.0
+offset_bottom = 280.0
+scale = Vector2(1e-05, 1e-05)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_t88pq")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vvlxm")
+text = "+1"
+horizontal_alignment = 1
+
+[node name="Bottom" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -101.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Bottom"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Multiplier" type="Label" parent="Bottom/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_t88pq")
+theme_override_font_sizes/font_size = 50
+text = "Multiplier: x1"
+horizontal_alignment = 1
+
+[node name="M1" type="Button" parent="Bottom/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_t88pq")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_vvlxm")
+theme_override_styles/pressed = ExtResource("3_r0x5m")
+theme_override_styles/hover = ExtResource("4_3mrqo")
+text = "USE AI +0.5/sec
+$500"
+
+[node name="M2" type="Button" parent="Bottom/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_t88pq")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_vvlxm")
+theme_override_styles/pressed = ExtResource("3_r0x5m")
+theme_override_styles/hover = ExtResource("4_3mrqo")
+text = "USE Connection +500
+*300"
+
+[node name="M3" type="Button" parent="Bottom/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_t88pq")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_vvlxm")
+theme_override_styles/pressed = ExtResource("3_r0x5m")
+theme_override_styles/hover = ExtResource("4_3mrqo")
+text = "USE AI +0.5/sec"
+
+[node name="Placeholder" type="Label" parent="Bottom"]
+layout_mode = 2
+
+[connection signal="mouse_entered" from="Clicker" to="." method="_on_clicker_mouse_entered"]
+[connection signal="mouse_exited" from="Clicker" to="." method="_on_clicker_mouse_exited"]
+[connection signal="pressed" from="Clicker" to="." method="_on_clicker_pressed"]

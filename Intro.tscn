@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://ch2j80g4fcleo"]
+
+[ext_resource type="Script" uid="uid://c6d3q8qb2vomv" path="res://Story.gd" id="1_iysgs"]
+[ext_resource type="Script" uid="uid://b3c2fdyd38scr" path="res://Center.gd" id="2_1rpvy"]
+[ext_resource type="FontFile" uid="uid://dtby8uuunt82i" path="res://UI/Font-Regular.ttf" id="3_6omm5"]
+[ext_resource type="StyleBox" uid="uid://snlv824ojf1t" path="res://InputStyle.tres" id="4_4ad6s"]
+[ext_resource type="StyleBox" uid="uid://yf6khpgtrsjo" path="res://UI/Button.tres" id="5_7136s"]
+[ext_resource type="AudioStream" uid="uid://bqiu8sor0pq4y" path="res://ClickKeyboardSound.mp3" id="6_eejac"]
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iysgs")
+
+[node name="Center" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -75.5
+offset_bottom = 75.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("2_1rpvy")
+
+[node name="Dialogue" type="Label" parent="Center"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_6omm5")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+
+[node name="Placeholder" type="Label" parent="Center"]
+layout_mode = 2
+
+[node name="Input" type="LineEdit" parent="Center"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_uneditable_color = Color(0.27752772, 0.27752772, 0.27752772, 0.8901961)
+theme_override_colors/font_placeholder_color = Color(0.40832895, 0.40832976, 0.40832907, 0.6)
+theme_override_colors/caret_color = Color(0.34781694, 0.34781697, 0.3478169, 1)
+theme_override_fonts/font = ExtResource("3_6omm5")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("4_4ad6s")
+theme_override_styles/read_only = ExtResource("4_4ad6s")
+theme_override_styles/focus = ExtResource("4_4ad6s")
+placeholder_text = "Write your name here"
+alignment = 1
+
+[node name="Placeholder2" type="Label" parent="Center"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Center"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_6omm5")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("5_7136s")
+text = "Submit"
+
+[node name="TypeSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_eejac")
+
+[connection signal="pressed" from="Center/Button" to="." method="_on_button_pressed"]
