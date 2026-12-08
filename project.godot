@@ -21,6 +21,8 @@ EventBus="*res://Core/EventBus.gd"
 GameState="*res://Core/GameState.gd"
 Format="*res://Core/Format.gd"
 Clock="*res://Core/Clock.gd"
+Stats="*res://Core/Stats.gd"
+Systems="*res://Core/Systems.gd"
 
 [display]
 

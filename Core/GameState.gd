@@ -1,5 +1,7 @@
 extends Node
 
+var player_name := ""
+
 var currencies: = {
 	&'money': 0.0, &'connection': 0.0,
 	&'lifetime_money': 0.0, &'lifetime_connection': 0.0

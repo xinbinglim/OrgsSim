@@ -1,6 +1,6 @@
 extends Node
 
+var Main = preload("res://UI/Main.tscn")
+
 func changetoGame():
-	$Game.visible = true
-	$AnimationPlayer.play("ChangeToGame")
-	$Story.visible = false
+	get_tree().change_scene_to_file("res://ui/main.tscn")

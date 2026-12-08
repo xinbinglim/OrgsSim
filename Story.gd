@@ -15,8 +15,9 @@ func _ready() -> void:
 	get_parent().get_node("AnimationPlayer").play("ButtonHide")
 	await get_parent().get_node("AnimationPlayer").animation_finished
 	player_name = $Center/Input.text
+	GameState.player_name = player_name
 	await show_text($Center/Dialogue, """Once upon a time,
-{name} want to organize haven""".format({"name": player_name}),10.0)
+{name} wants to organize haven""".format({"name": player_name}),10.0)
 	await get_tree().create_timer(1.0).timeout
 	get_parent().changetoGame()
 
