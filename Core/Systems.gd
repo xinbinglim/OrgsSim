@@ -7,3 +7,7 @@ func _ready() -> void:
 		var n: Node = load(path).new()
 		n.name = path.get_file().get_basename().to_pascal_case()
 		add_child(n)
+
+func new_run() -> void:
+	for n in get_tree().get_nodes_in_group(&"saveable"):
+		n.reset_run()

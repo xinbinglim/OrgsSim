@@ -28,6 +28,7 @@ Clock="*res://Core/Clock.gd"
 Stats="*res://Core/Stats.gd"
 Content="*res://Core/Content.gd"
 Systems="*res://Core/Systems.gd"
+SaveManager="*uid://588u1v0kt014"
 
 [display]
 

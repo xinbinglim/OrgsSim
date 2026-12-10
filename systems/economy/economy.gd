@@ -6,6 +6,19 @@ var upgrades := []
 func _ready() -> void:
 	upgrades = Content.load_folder("res://Data/Upgrades")
 	EventBus.ticked.connect(_on_tick)
+	add_to_group(&"saveable")
+
+func save_data() -> Dictionary:
+	return {"levels": levels}
+
+func load_data(d: Dictionary) -> void:
+	levels.clear()
+	var saved: Dictionary = d.get("levels", {})
+	for id in saved:
+		levels[StringName(id)] = int(saved[id])
+
+func reset_run() -> void:
+	levels.clear()
 
 func click_income() -> float:
 	return Stats.get_value(&"click_income", 1.0)

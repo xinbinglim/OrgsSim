@@ -3,8 +3,10 @@ extends Control
 @onready var money_label: Label = %MoneyLabel
 @onready var day_label: Label = %DayLabel
 @onready var income_label: Label = %IncomeLabel
+const ResultsScene := preload("res://UI/Overlays/Results.tscn")
 
 func _ready() -> void:
+	SaveManager.load_game()
 	EventBus.currency_changed.connect(_on_currency_changed)
 	EventBus.day_changed.connect(_on_day_changed)
 	%PauseButton.pressed.connect(func(): Clock.speed = 0)
@@ -14,7 +16,7 @@ func _ready() -> void:
 	_on_day_changed(Clock.day, Clock.days_left())
 	EventBus.currency_changed.connect(func(_id, _v): refresh_income())
 	refresh_income()
-	EventBus.event_day_started.connect(func(): day_label.text = "EVENT DAY!")
+	EventBus.event_day_started.connect(_on_event_day_started)
 	
 func _on_currency_changed(id: StringName, value: float) -> void:
 	if id == &"money":
@@ -26,10 +28,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_N:
 		Clock.day = Clock.TOTAL_DAYS
 		EventBus.day_changed.emit(Clock.day, Clock.days_left())
-	
+	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_S:
+		SaveManager.save_game()
+	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_R:
+		Systems.new_run()
+		
 func _on_day_changed(day: int, left: int) -> void:
 	day_label.text = "Day %d (%d left)" % [day, left]
 
 func refresh_income() -> void:
 	var economy := Systems.get_node("Economy")
 	income_label.text = "+%s/s" % Format.format_rate(economy.passive_income())
+
+func _on_event_day_started() -> void:
+	day_label.text = "Event Day!"
+	$OverlayLayer.add_child(ResultsScene.instantiate())
