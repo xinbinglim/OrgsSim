@@ -8,10 +8,11 @@ var speed := 1
 var day := 1
 var _accumulator := 0.0
 var _day_time := 0.0
+var finished := false
 
 func _process(delta: float) -> void:
 	_accumulator += delta * speed
-	while _accumulator >= TICK and day <= TOTAL_DAYS:
+	while _accumulator >= TICK and not finished:
 		_accumulator -= TICK
 		_tick()
 
@@ -24,4 +25,10 @@ func _tick() -> void:
 	if _day_time >= SECONDS_PER_DAY - 0.001:
 		_day_time = 0.0
 		day += 1
+		if day > TOTAL_DAYS:
+			day = TOTAL_DAYS
+			finished = true
+			speed = 0
+			EventBus.event_day_started.emit()
+			return
 		EventBus.day_changed.emit(day, days_left())

@@ -2,7 +2,7 @@ extends Control
 
 @onready var clicker: Button = %Clicker
 var tween: Tween
-
+const UpgradeButton := preload("res://UI/Components/UpgradeButton.tscn")
 
 func _ready() -> void:
 	var m := Stats.Modifier.new()
@@ -11,6 +11,12 @@ func _ready() -> void:
 	m.value = 5.0
 	Stats.add_modifier(m)
 	clicker.pressed.connect(_on_clicked)
+	var economy := Systems.get_node("Economy")
+	for upgrade in economy.upgrades:
+		var button := UpgradeButton.instantiate()
+		button.setup(upgrade)
+		%UpgradeList.add_child(button)
+		
 
 func _on_clicked() -> void:
 	var amount: float = Systems.get_node("Economy").click()

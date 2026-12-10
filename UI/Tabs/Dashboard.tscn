@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjtxoq5urjy27"]
+[gd_scene format=3 uid="uid://cjtxoq5urjy27"]
 
 [ext_resource type="Script" uid="uid://cioygf2c7sg5d" path="res://UI/Tabs/dashboard.gd" id="1_iq7xx"]
 
-[node name="Dashboard" type="Control"]
+[node name="Dashboard" type="Control" unique_id=418011847]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iq7xx")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=282600097]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Clicker" type="Button" parent="CenterContainer"]
+[node name="Clicker" type="Button" parent="CenterContainer" unique_id=1120871690]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Click"
+
+[node name="UpgradeList" type="HBoxContainer" parent="." unique_id=2126197454]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1

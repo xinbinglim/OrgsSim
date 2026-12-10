@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=6 format=3 uid="uid://d1mq4nfikp202"]
+[gd_resource type="Theme" format=3 uid="uid://d1mq4nfikp202"]
 
 [ext_resource type="StyleBox" uid="uid://yf6khpgtrsjo" path="res://UI/Button.tres" id="1_wsa4l"]
 [ext_resource type="FontFile" uid="uid://dtby8uuunt82i" path="res://UI/Font-Regular.ttf" id="2_oieh5"]

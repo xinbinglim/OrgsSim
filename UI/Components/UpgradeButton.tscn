@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d4kpkngxl4tbs"]
+
+[ext_resource type="Script" uid="uid://c65iy6v1po57s" path="res://UI/Components/UpgradeButton.gd" id="1_qbrrx"]
+
+[node name="UpgradeButton" type="Button" unique_id=1685190268]
+offset_right = 4.0
+offset_bottom = 4.0
+script = ExtResource("1_qbrrx")
