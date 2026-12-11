@@ -16,7 +16,13 @@ func _ready() -> void:
 	_on_day_changed(Clock.day, Clock.days_left())
 	EventBus.currency_changed.connect(func(_id, _v): refresh_income())
 	refresh_income()
+	build_tabs()
 	EventBus.event_day_started.connect(_on_event_day_started)
+	EventBus.run_reset.connect(func():
+		for child in $OverlayLayer.get_children():
+			child.queue_free()
+		refresh_income()
+		_on_day_changed(Clock.day, Clock.days_left()))
 	
 func _on_currency_changed(id: StringName, value: float) -> void:
 	if id == &"money":
@@ -43,3 +49,11 @@ func refresh_income() -> void:
 func _on_event_day_started() -> void:
 	day_label.text = "Event Day!"
 	$OverlayLayer.add_child(ResultsScene.instantiate())
+
+func build_tabs() -> void:
+	var tabs: Array = Content.load_folder("res://Data/Tabs")
+	tabs.sort_custom(func(a, b): return a.order < b.order)
+	for data: TabData in tabs:
+		var tab:= data.scene.instantiate()
+		tab.name = data.title
+		%Tabs.add_child(tab)

@@ -9,6 +9,7 @@ func _ready() -> void:
 		economy.buy(data)
 		refresh())
 	EventBus.currency_changed.connect(func(_id, _value): refresh())
+	EventBus.run_reset.connect(refresh)
 	refresh()
 	
 func setup(upgrade: UpgradeData) -> void:

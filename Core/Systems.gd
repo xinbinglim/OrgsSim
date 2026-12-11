@@ -11,3 +11,4 @@ func _ready() -> void:
 func new_run() -> void:
 	for n in get_tree().get_nodes_in_group(&"saveable"):
 		n.reset_run()
+	EventBus.run_reset.emit()
