@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dua84yc0jwpxf"]
+
+[ext_resource type="Script" uid="uid://da1ii7d5xyvn" path="res://UI/Components/TeamSlot.gd" id="1_sprcl"]
+
+[node name="TeamSlot" type="PanelContainer" unique_id=491548612]
+custom_minimum_size = Vector2(200, 80)
+script = ExtResource("1_sprcl")
+
+[node name="SlotLabel" type="Label" parent="." unique_id=1764747117]
+unique_name_in_owner = true
+layout_mode = 2

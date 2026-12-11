@@ -1,6 +1,9 @@
 extends Node
 
-const SYSTEMS := ["res://systems/economy/economy.gd"]
+const SYSTEMS := [
+	"res://systems/economy/economy.gd",
+	"res://systems/Team/Team.gd",
+]
 
 func _ready() -> void:
 	for path in SYSTEMS:

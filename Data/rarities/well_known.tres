@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RarityData" format=3 uid="uid://iem7x0o2e05r"]
+
+[ext_resource type="Script" uid="uid://bqrcb1y6aiw4j" path="res://Resources/RarityData.gd" id="1_o8dx2"]
+
+[resource]
+script = ExtResource("1_o8dx2")
+id = &"well_known"
+display_name = "Well-known"
+weight = 12.0
+skill_min = 150
+skill_max = 220
+connection_min = 100
+connection_max = 160
+cost_min = 2000
+cost_max = 8000
+join_chance = 0.25
+metadata/_custom_type_script = "uid://bqrcb1y6aiw4j"

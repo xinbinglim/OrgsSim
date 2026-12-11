@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RarityData" format=3 uid="uid://bnkbyx740dh0j"]
+
+[ext_resource type="Script" uid="uid://bqrcb1y6aiw4j" path="res://Resources/RarityData.gd" id="1_0ud81"]
+
+[resource]
+script = ExtResource("1_0ud81")
+id = &"experienced"
+display_name = "Experienced"
+weight = 30.0
+skill_min = 80
+skill_max = 120
+connection_min = 30
+connection_max = 60
+cost_min = 500
+cost_max = 1500
+join_chance = 0.5
+metadata/_custom_type_script = "uid://bqrcb1y6aiw4j"

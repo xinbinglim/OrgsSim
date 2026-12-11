@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cdn6jfhklmfru"]
+
+[ext_resource type="Script" uid="uid://cjxwpt723syej" path="res://UI/Tabs/TeamTab.gd" id="1_ua1n6"]
+
+[node name="TeamTab" type="Control" unique_id=728631047]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ua1n6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=474789115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Core team" type="Label" parent="VBoxContainer" unique_id=1713274664]
+layout_mode = 2
+
+[node name="SlotGrid" type="GridContainer" parent="VBoxContainer" unique_id=1659112507]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+
+[node name="Candidates" type="Label" parent="VBoxContainer" unique_id=1513024190]
+layout_mode = 2
+
+[node name="CandidateRow" type="HBoxContainer" parent="VBoxContainer" unique_id=618784556]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TimerLabel" type="Label" parent="VBoxContainer" unique_id=1196416526]
+unique_name_in_owner = true
+layout_mode = 2

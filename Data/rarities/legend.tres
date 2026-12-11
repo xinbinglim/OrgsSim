@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RarityData" format=3 uid="uid://bl0llms1ins2c"]
+
+[ext_resource type="Script" uid="uid://bqrcb1y6aiw4j" path="res://Resources/RarityData.gd" id="1_upkdm"]
+
+[resource]
+script = ExtResource("1_upkdm")
+id = &"legend"
+display_name = "Legend"
+weight = 3.0
+skill_min = 250
+skill_max = 350
+connection_min = 200
+connection_max = 300
+cost_min = 15000
+cost_max = 50000
+join_chance = 0.1
+metadata/_custom_type_script = "uid://bqrcb1y6aiw4j"
