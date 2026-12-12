@@ -3,6 +3,8 @@ extends Control
 @onready var money_label: Label = %MoneyLabel
 @onready var day_label: Label = %DayLabel
 @onready var income_label: Label = %IncomeLabel
+@onready var multiplier_label: Label = %MultiplierLabel
+
 const ResultsScene := preload("res://UI/Overlays/Results.tscn")
 
 func _ready() -> void:
@@ -23,7 +25,9 @@ func _ready() -> void:
 			child.queue_free()
 		refresh_income()
 		_on_day_changed(Clock.day, Clock.days_left()))
-	
+	EventBus.stat_changed.connect(func(_stat): refresh_multiplier())
+	refresh_multiplier()
+
 func _on_currency_changed(id: StringName, value: float) -> void:
 	if id == &"money":
 		money_label.text = "$ " + Format.format_number(value)
@@ -40,7 +44,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		Systems.new_run()
 	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_C:
 		Systems.get_node("Team").refresh_pool()
-		
+	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_K:
+		GameState.add(&"money", 1000)
+
 func _on_day_changed(day: int, left: int) -> void:
 	day_label.text = "Day %d (%d left)" % [day, left]
 
@@ -59,3 +65,7 @@ func build_tabs() -> void:
 		var tab:= data.scene.instantiate()
 		tab.name = data.title
 		%Tabs.add_child(tab)
+
+func refresh_multiplier() -> void:
+	print("HUD refresh: ", Systems.get_node("Economy").multiplier(), " label: ", multiplier_label.text)
+	multiplier_label.text = "x%.1f" % Systems.get_node("Economy").multiplier()

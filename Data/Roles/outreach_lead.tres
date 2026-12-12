@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoleData" format=3 uid="uid://dwdtngaj4ph2u"]
+
+[ext_resource type="Script" uid="uid://dfdghm3vng0n1" path="res://Resources/RoleData.gd" id="1_p1wdf"]
+
+[resource]
+script = ExtResource("1_p1wdf")
+id = &"outreach_lead"
+display_name = "Outreach Lead"
+description = "+10% Connection generation"
+stat = &"connection_rate"
+kind = &"mult"
+value = 1.1
+metadata/_custom_type_script = "uid://dfdghm3vng0n1"

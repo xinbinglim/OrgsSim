@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoleData" format=3 uid="uid://b2ocepd6cacir"]
+
+[ext_resource type="Script" uid="uid://dfdghm3vng0n1" path="res://Resources/RoleData.gd" id="1_r6aa7"]
+
+[resource]
+script = ExtResource("1_r6aa7")
+id = &"designer"
+display_name = "Designer"
+description = "Reply crits pay x12"
+stat = &"crit_multiplier"
+kind = &"add"
+value = 2.0
+metadata/_custom_type_script = "uid://dfdghm3vng0n1"

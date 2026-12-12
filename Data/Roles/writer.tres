@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoleData" format=3 uid="uid://tg62fgnbytu2"]
+
+[ext_resource type="Script" uid="uid://dfdghm3vng0n1" path="res://Resources/RoleData.gd" id="1_3r664"]
+
+[resource]
+script = ExtResource("1_3r664")
+id = &"writer"
+display_name = "Writer"
+description = "+10% click income"
+stat = &"click_income"
+kind = &"mult"
+value = 1.1
+metadata/_custom_type_script = "uid://dfdghm3vng0n1"

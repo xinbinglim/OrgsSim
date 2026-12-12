@@ -14,6 +14,11 @@ func add_modifier(m: Modifier) -> void:
 	mods[m.stat].append(m)
 	EventBus.stat_changed.emit(m.stat)
 
+func remove_source(source: StringName) -> void:
+	for stat in mods:
+		mods[stat] = mods[stat].filter(func(m): return m.source != source)
+		EventBus.stat_changed.emit(stat)
+
 func get_value(stat: StringName, base: float = 0.0) -> float:
 	var bonus := 0.0
 	var mult := 1.0

@@ -12,4 +12,4 @@ func _ready() -> void:
 		var open_slots: int = Systems.get_node("Team").OPEN_SLOTS
 		%SlotLabel.text = "+ Recruit" if _index < open_slots else "Locked"
 	else:
-		%SlotLabel.text = "%s\nSkill %d" % [_member["name"], _member["skill"]]
+		%SlotLabel.text = "%s\n%s | Skill %d" % [_member["name"], _member["role_name"], _member["skill"]]

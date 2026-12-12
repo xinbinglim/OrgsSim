@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SponsorTier" format=3 uid="uid://quafyuyu4qex"]
+
+[ext_resource type="Script" uid="uid://dvhbwktlt0jld" path="res://Resources/SponsorTier.gd" id="1_bup50"]
+
+[resource]
+script = ExtResource("1_bup50")
+id = &"tier1"
+display_name = "Local Shops"
+tier = 1
+click_base = 10.0
+metadata/_custom_type_script = "uid://dvhbwktlt0jld"

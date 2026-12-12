@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SponsorTier" format=3 uid="uid://bym6juqclgh47"]
+
+[ext_resource type="Script" uid="uid://dvhbwktlt0jld" path="res://Resources/SponsorTier.gd" id="1_itq18"]
+
+[resource]
+script = ExtResource("1_itq18")
+id = &"tier3"
+display_name = "Regional and Tech"
+tier = 3
+click_base = 400.0
+rq_lifetime_connection = 500.0
+req_members = 3
+color = Color(0.8901961, 0.95686275, 1, 1)
+metadata/_custom_type_script = "uid://dvhbwktlt0jld"

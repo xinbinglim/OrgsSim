@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SponsorTier" format=3 uid="uid://d4mdes4xlho02"]
+
+[ext_resource type="Script" uid="uid://dvhbwktlt0jld" path="res://Resources/SponsorTier.gd" id="1_g1vtg"]
+
+[resource]
+script = ExtResource("1_g1vtg")
+metadata/_custom_type_script = "uid://dvhbwktlt0jld"

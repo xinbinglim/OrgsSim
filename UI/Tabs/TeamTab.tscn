@@ -52,3 +52,7 @@ layout_mode = 2
 [node name="TimerLabel" type="Label" parent="Scroll/Margin/Box" unique_id=1196416526]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="ResultLabel" type="Label" parent="Scroll/Margin/Box" unique_id=323204604]
+unique_name_in_owner = true
+layout_mode = 2

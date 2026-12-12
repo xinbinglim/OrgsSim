@@ -10,6 +10,9 @@ func _ready() -> void:
 	team.team_changed.connect(rebuild_slots)
 	EventBus.ticked.connect(func(dt):
 		%TimerLabel.text = "New candidates in %ds" % ceili(team.seconds_left))
+	team.ask_result.connect(func(candidate, success):
+		%ResultLabel.text = "%s joined the team!" % candidate["name"] if success \
+		else "%s said no. The money is gone." % candidate["name"])
 	rebuild_slots()
 	rebuild_candidates()
 
@@ -26,7 +29,7 @@ func rebuild_slots() -> void:
 func rebuild_candidates() -> void:
 	for child in %CandidateRow.get_children():
 		child.queue_free()
-	for candidate in team.candidates:
+	for i in team.candidates.size():
 		var card := CandidateCard.instantiate()
-		card.setup(candidate)
+		card.setup(team.candidates[i], i)
 		%CandidateRow.add_child(card)

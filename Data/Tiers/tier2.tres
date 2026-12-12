@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SponsorTier" format=3 uid="uid://bc3bl5nj0u16y"]
+
+[ext_resource type="Script" uid="uid://dvhbwktlt0jld" path="res://Resources/SponsorTier.gd" id="1_jdtmu"]
+
+[resource]
+script = ExtResource("1_jdtmu")
+id = &"tier2"
+display_name = "Local Companies"
+tier = 2
+click_base = 60.0
+rq_lifetime_connection = 100.0
+color = Color(1, 0.95686275, 0.8392157, 1)
+metadata/_custom_type_script = "uid://dvhbwktlt0jld"
