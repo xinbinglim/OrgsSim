@@ -3,7 +3,7 @@ extends Node
 signal pool_changed
 signal team_changed
 
-const SLOT_COUNT := 3
+const SLOT_COUNT := 8
 const OPEN_SLOTS := 3
 const POOL_SIZE := 3
 const REFRESH_SECONDS := 60.0

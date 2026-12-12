@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TabData" format=3 uid="uid://p35aet6wjyxh"]
+
+[ext_resource type="Script" uid="uid://dr1lmjanrakud" path="res://Resources/TabData.gd" id="1_gr8dt"]
+[ext_resource type="PackedScene" uid="uid://cdn6jfhklmfru" path="res://UI/Tabs/TeamTab.tscn" id="1_nfg8d"]
+
+[resource]
+script = ExtResource("1_gr8dt")
+title = "Team"
+order = 1
+scene = ExtResource("1_nfg8d")
+metadata/_custom_type_script = "uid://dr1lmjanrakud"

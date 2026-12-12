@@ -31,6 +31,22 @@ corner_radius_bottom_left = 10
 expand_margin_left = 10.0
 expand_margin_right = 10.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua1n6"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.8346142, 0.83461434, 0.8346141, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5971761, 0.5971762, 0.59717584, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wsa4l"]
 
 [resource]
@@ -44,4 +60,5 @@ Button/styles/hover = SubResource("StyleBoxFlat_wsa4l")
 Button/styles/normal = ExtResource("1_wsa4l")
 Button/styles/pressed = SubResource("StyleBoxFlat_oieh5")
 Label/colors/font_color = Color(0, 0, 0, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_ua1n6")
 TabContainer/styles/panel = SubResource("StyleBoxEmpty_wsa4l")

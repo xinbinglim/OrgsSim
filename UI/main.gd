@@ -38,6 +38,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		SaveManager.save_game()
 	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_R:
 		Systems.new_run()
+	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_C:
+		Systems.get_node("Team").refresh_pool()
 		
 func _on_day_changed(day: int, left: int) -> void:
 	day_label.text = "Day %d (%d left)" % [day, left]
