@@ -11,7 +11,7 @@ const REFRESH_SECONDS := 60.0
 const PITY_AFTER :=3
 const PITY_BONUS := 0.2
 const FULL_SET_BONUS := 0.5
-const CONNECTION_PER_POINT := 0.5
+const CONNECTION_PER_POINT := 0.05
 
 var failed_asks := 0
 var members: Array = []

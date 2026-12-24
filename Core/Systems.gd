@@ -3,6 +3,7 @@ extends Node
 const SYSTEMS := [
 	"res://systems/economy/economy.gd",
 	"res://systems/Team/Team.gd",
+	"res://systems/sponsors/sponsors.gd"
 ]
 
 func _ready() -> void:
