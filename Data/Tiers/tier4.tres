@@ -4,4 +4,11 @@
 
 [resource]
 script = ExtResource("1_wntwo")
+id = &"tier4"
+display_name = "Corporates"
+tier = 4
+click_base = 3000.0
+req_lifetime_connection = 2000.0
+req_members = 6
+color = Color(0.9019608, 1, 0.8901961, 1)
 metadata/_custom_type_script = "uid://dvhbwktlt0jld"

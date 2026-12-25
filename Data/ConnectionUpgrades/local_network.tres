@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ConnectionUpgradeData" format=3 uid="uid://kfnnnrfghndw"]
+
+[ext_resource type="Script" uid="uid://cvylr5t88deat" path="res://Resources/connection_upgrade_data.gd" id="1_dbhqc"]
+
+[resource]
+script = ExtResource("1_dbhqc")
+id = &"local_network"
+display_name = "Local Business Network"
+cost = 300.0
+click_bonus = 80.0
+metadata/_custom_type_script = "uid://cvylr5t88deat"

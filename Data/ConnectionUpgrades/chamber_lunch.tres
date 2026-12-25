@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ConnectionUpgradeData" format=3 uid="uid://b4mrjub8l1hka"]
+
+[ext_resource type="Script" uid="uid://cvylr5t88deat" path="res://Resources/connection_upgrade_data.gd" id="1_lbtsa"]
+
+[resource]
+script = ExtResource("1_lbtsa")
+id = &"chamber_lunch"
+display_name = "Chamber of Commerce Lunch"
+cost = 1000.0
+click_bonus = 300.0
+metadata/_custom_type_script = "uid://cvylr5t88deat"

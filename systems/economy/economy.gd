@@ -2,9 +2,14 @@ extends Node
 
 var levels := {}
 var upgrades := []
+var connection_upgrades := []
+var owned := {}
 
 func _ready() -> void:
 	upgrades = Content.load_folder("res://Data/Upgrades")
+	connection_upgrades = Content.load_folder("res://Data/ConnectionUpgrades")
+	connection_upgrades.sort_custom(func(a,b): return a.cost < b.cost)
+	apply_click_upgrades()
 	EventBus.ticked.connect(_on_tick)
 	add_to_group(&"saveable")
 
@@ -57,3 +62,6 @@ func click_income() -> float:
 
 func connection_rate() -> float:
 	return Stats.get_value(&"connection_rate", 0.0)
+
+func buy_connection_upgrade(u: ConnectionUpgradeData) -> bool:
+	

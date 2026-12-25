@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ConnectionUpgradeData" format=3 uid="uid://rrlyqd55u4oy"]
+
+[ext_resource type="Script" uid="uid://cvylr5t88deat" path="res://Resources/connection_upgrade_data.gd" id="1_w5upc"]
+
+[resource]
+script = ExtResource("1_w5upc")
+id = &"warm_intro"
+display_name = "Warm Intro from a Friend"
+cost = 30.0
+click_bonus = 5.0
+metadata/_custom_type_script = "uid://cvylr5t88deat"

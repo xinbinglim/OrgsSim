@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ConnectionUpgradeData" format=3 uid="uid://ci5cxj8kyho2k"]
+
+[ext_resource type="Script" uid="uid://cvylr5t88deat" path="res://Resources/connection_upgrade_data.gd" id="1_3les6"]
+
+[resource]
+script = ExtResource("1_3les6")
+id = &"hq_referral"
+display_name = "Hack Club HQ Referral"
+cost = 4000.0
+click_bonus = 1200.0
+metadata/_custom_type_script = "uid://cvylr5t88deat"

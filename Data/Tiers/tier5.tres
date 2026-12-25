@@ -4,4 +4,11 @@
 
 [resource]
 script = ExtResource("1_g1vtg")
+id = &"tier5"
+display_name = "Hack Club HQ"
+tier = 5
+click_base = 20000.0
+req_lifetime_connection = 8000.0
+req_members = 8
+color = Color(1, 0.8901961, 0.9411765, 1)
 metadata/_custom_type_script = "uid://dvhbwktlt0jld"

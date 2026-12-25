@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ConnectionUpgradeData" format=3 uid="uid://di64sy81826cl"]
+
+[ext_resource type="Script" uid="uid://cvylr5t88deat" path="res://Resources/connection_upgrade_data.gd" id="1_fpdpi"]
+
+[resource]
+script = ExtResource("1_fpdpi")
+id = &"alumni_contact"
+display_name = "Alumni Contact"
+cost = 300.0
+click_bonus = 80.0
+metadata/_custom_type_script = "uid://cvylr5t88deat"

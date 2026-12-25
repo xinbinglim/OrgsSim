@@ -27,6 +27,8 @@ func _ready() -> void:
 		for child in $OverlayLayer.get_children():
 			child.queue_free()
 		refresh_income()
+		refresh_multiplier()
+		refresh_background()
 		_on_day_changed(Clock.day, Clock.days_left()))
 	EventBus.stat_changed.connect(func(_stat): refresh_multiplier())
 	sponsors.tier_unlocked.connect(on_tier_unlocked)
